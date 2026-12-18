@@ -1,12 +1,16 @@
 # Global KYB Entity Resolver MCP
 
+[![Apify Store](https://img.shields.io/badge/Apify%20Store-wuzhu%2Fglobal--kyb--entity--resolver--mcp-00B2FF?logo=apify&logoColor=white)](https://apify.com/wuzhu/global-kyb-entity-resolver-mcp)
+
 Resolve a supplier, identify its reported corporate parents, find public US filings and surface possible sanctions matches in one Apify Actor run. Each input gets one JSON record, including unsuccessful searches. No browser or registry API keys are required.
+
+**Live on Apify Store:** [apify.com/wuzhu/global-kyb-entity-resolver-mcp](https://apify.com/wuzhu/global-kyb-entity-resolver-mcp)
 
 For example, **Apple Distribution International** resolves to the Irish company. Its GLEIF ultimate parent, Apple Inc., supplies the SEC profile for AAPL. The record labels that relationship so an analyst can distinguish the parent's filings from the supplier's own disclosures.
 
 ## Call from an MCP client
 
-After deploying the Actor, connect your client to the [Apify MCP server](https://docs.apify.com/mcp) at `https://mcp.apify.com`, authenticate and add `<owner>/global-kyb-entity-resolver-mcp` as an Actor tool. The hosted server provides the MCP transport. The Actor runs on demand.
+Connect your MCP client (Claude Desktop, Cursor, Windsurf, etc.) to the [Apify MCP server](https://docs.apify.com/mcp) at `https://mcp.apify.com`, authenticate and add `wuzhu/global-kyb-entity-resolver-mcp` as an Actor tool. The hosted server provides the MCP transport. The Actor runs on demand.
 
 Example prompt — “Screen Apple Distribution International in Ireland. Show its ultimate parent, two SEC filings and any SDN candidates. Report any source errors.”
 
@@ -71,9 +75,9 @@ GLEIF searches legal names first, then full text and the suffix-stripped core na
 
 Review `INACTIVE_ENTITY`, `LAPSED_LEI_RENEWAL`, `NO_GLEIF_RECORD_FOUND` and `LOW_MATCH_CONFIDENCE` (below 0.85) before accepting an identity. `SEC_MATCHED_VIA_PARENT` indicates indirect filing attribution. `OFAC_POTENTIAL_HIT` requires manual review, including which input or parent name generated the hit.
 
-## Pricing and deployment
+## Pay per event pricing
 
-Configure a pay-per-event price for `entity-verified` in Apify Console. The Actor attempts one charge after storing a row with a GLEIF result, SEC profile or SDN candidate, even when multiple sources match. Rows with no matches incur no such event. A low-confidence candidate can count. The event name is a billing identifier only. Check the Store listing for the configured price. Billing failures are logged and do not discard saved records.
+**No match, no charge.** Live pricing on [Apify Store](https://apify.com/wuzhu/global-kyb-entity-resolver-mcp): **$0.015 per `entity-verified`** event. The Actor attempts one charge after storing a row with a GLEIF result, SEC profile or SDN candidate, even when multiple sources match. Rows with no matches incur no event charge. A low-confidence candidate can count. The event name is a billing identifier only. Billing failures are logged and do not discard saved records. Local CLI runs incur no Apify event charges.
 
 ## Local development
 
