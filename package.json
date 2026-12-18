@@ -1,0 +1,23 @@
+{
+  "name": "global-kyb-entity-resolver-mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test dist/tests/unit.test.js",
+    "cli": "npm run build --silent && node dist/src/cli.js",
+    "smoke:live": "npm run build --silent && node dist/tests/smoke.js",
+    "start": "node dist/src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.5.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^20.19.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "global-kyb-entity-resolver-mcp",
+  "title": "Global KYB Entity Resolver MCP (GLEIF LEI + SEC EDGAR + OFAC SDN)",
+  "version": "0.1",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "usesStandbyMode": false,
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": { "dataset": "./dataset_schema.json" }
+}

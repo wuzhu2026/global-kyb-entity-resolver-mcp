@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "KYB screening results",
+  "properties": {
+    "records": {
+      "type": "string",
+      "title": "Entity records",
+      "description": "Legal names, LEIs, parent entities, SEC filings, SDN candidates, flags and source errors.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

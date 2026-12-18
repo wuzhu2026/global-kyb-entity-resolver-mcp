@@ -1,0 +1,168 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "lei": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "legalName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "countryCode": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "entityStatus": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "registrationStatus": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "query": {
+        "type": "string"
+      },
+      "disclaimer": {
+        "type": "string"
+      },
+      "fetchedAt": {
+        "type": "string"
+      },
+      "riskFlags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "otherNames": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "directParent": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "ultimateParent": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "secProfile": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "sanctionsScreening": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "sourceErrors": {
+        "type": "object"
+      },
+      "matchConfidence": {
+        "type": "number"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "KYB overview",
+      "transformation": {
+        "fields": [
+          "query",
+          "legalName",
+          "lei",
+          "countryCode",
+          "entityStatus",
+          "registrationStatus",
+          "matchConfidence",
+          "directParent",
+          "ultimateParent",
+          "secProfile",
+          "sanctionsScreening",
+          "riskFlags",
+          "sourceErrors"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "query": {
+            "label": "Query",
+            "format": "text"
+          },
+          "legalName": {
+            "label": "Legal Name",
+            "format": "text"
+          },
+          "lei": {
+            "label": "LEI",
+            "format": "text"
+          },
+          "countryCode": {
+            "label": "Country Code",
+            "format": "text"
+          },
+          "entityStatus": {
+            "label": "Entity Status",
+            "format": "text"
+          },
+          "registrationStatus": {
+            "label": "Registration Status",
+            "format": "text"
+          },
+          "matchConfidence": {
+            "label": "Match Confidence",
+            "format": "number"
+          },
+          "directParent": {
+            "label": "Direct Parent",
+            "format": "object"
+          },
+          "ultimateParent": {
+            "label": "Ultimate Parent",
+            "format": "object"
+          },
+          "secProfile": {
+            "label": "SEC Profile",
+            "format": "object"
+          },
+          "sanctionsScreening": {
+            "label": "Sanctions Screening",
+            "format": "object"
+          },
+          "riskFlags": {
+            "label": "Risk Flags",
+            "format": "array"
+          },
+          "sourceErrors": {
+            "label": "Source Errors",
+            "format": "object"
+          }
+        }
+      }
+    }
+  }
+}

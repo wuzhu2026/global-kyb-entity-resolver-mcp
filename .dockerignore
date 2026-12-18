@@ -1,0 +1,6 @@
+node_modules
+dist
+.tmp_cache
+storage
+.env
+.git
