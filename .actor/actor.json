@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "global-kyb-entity-resolver-mcp",
-  "title": "Global KYB Entity Resolver MCP (GLEIF LEI + SEC EDGAR + OFAC SDN)",
+  "title": "Global KYB Entity Resolver MCP (LEI + SEC + OFAC)",
   "version": "0.1",
   "minMemoryMbytes": 256,
   "maxMemoryMbytes": 512,
