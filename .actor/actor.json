@@ -2,6 +2,7 @@
   "actorSpecification": 1,
   "name": "global-kyb-entity-resolver-mcp",
   "title": "Global KYB Entity Resolver MCP (LEI + SEC + OFAC)",
+  "description": "Zero-browser official-registry KYB entity resolver combining GLEIF LEI, US SEC EDGAR filings, and US Treasury OFAC SDN sanctions screening into one normalized JSON & MCP tool for B2B compliance and AI Agents.",
   "version": "0.1",
   "minMemoryMbytes": 256,
   "maxMemoryMbytes": 512,
