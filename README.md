@@ -4,13 +4,19 @@
 
 Resolve a supplier, identify its reported corporate parents, find public US filings and surface possible sanctions matches in one Apify Actor run. Each input gets one JSON record, including unsuccessful searches. No browser or registry API keys are required.
 
-**Live on Apify Store:** [apify.com/wuzhu/global-kyb-entity-resolver-mcp](https://apify.com/wuzhu/global-kyb-entity-resolver-mcp)
-
 For example, **Apple Distribution International** resolves to the Irish company. Its GLEIF ultimate parent, Apple Inc., supplies the SEC profile for AAPL. The record labels that relationship so an analyst can distinguish the parent's filings from the supplier's own disclosures.
 
 ## Call from an MCP client
 
-Connect your MCP client (Claude Desktop, Cursor, Windsurf, etc.) to the [Apify MCP server](https://docs.apify.com/mcp) at `https://mcp.apify.com`, authenticate and add `wuzhu/global-kyb-entity-resolver-mcp` as an Actor tool. The hosted server provides the MCP transport. The Actor runs on demand.
+**Official MCP Registry ID** [`io.github.wuzhu2026/global-kyb-entity-resolver-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.wuzhu2026/global-kyb-entity-resolver-mcp)
+
+1. Add this **Streamable HTTP** endpoint to your MCP client: `https://mcp.apify.com/?actors=wuzhu/global-kyb-entity-resolver-mcp`
+2. Authenticate with Apify via OAuth or a Bearer token in the `Authorization` header. Never put tokens in the URL.
+3. Call `tools/list` to find `wuzhu--global-kyb-entity-resolver-mcp`, then run it with a company name or batch as shown below.
+
+**Pay-Per-Event (PPE)** · One event per row with a match. Rows without matches are free. See [Apify Store](https://apify.com/wuzhu/global-kyb-entity-resolver-mcp) for pricing.
+
+Review entity and sanctions candidates against the original sources before acting. Even a low-confidence match can trigger a charge.
 
 Example prompt — “Screen Apple Distribution International in Ireland. Show its ultimate parent, two SEC filings and any SDN candidates. Report any source errors.”
 
