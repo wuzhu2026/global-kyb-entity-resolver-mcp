@@ -8,6 +8,8 @@
       "title": "Entities",
       "description": "One to 100 company names, LEIs, CIKs or stock symbols.",
       "type": "array", "editor": "stringList", "items": { "type": "string", "minLength": 1 },
+      "prefill": ["Apple Inc", "NVIDIA Corporation"],
+      "default": ["Apple Inc"],
       "minItems": 1, "maxItems": 100
     },
     "query": {
