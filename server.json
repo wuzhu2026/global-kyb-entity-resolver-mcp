@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.wuzhu2026/global-kyb-entity-resolver-mcp",
+  "description": "Match entities against GLEIF, SEC and sanctions data via Apify MCP. Auth required. Pay per event.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/wuzhu2026/global-kyb-entity-resolver-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=wuzhu/global-kyb-entity-resolver-mcp"
+    }
+  ]
+}
