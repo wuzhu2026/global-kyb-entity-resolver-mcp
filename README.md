@@ -4,21 +4,10 @@
 
 Resolve a supplier, identify its reported corporate parents, find public US filings and surface possible sanctions matches in one Apify Actor run. Each input gets one JSON record, including unsuccessful searches. No browser or registry API keys are required.
 
-For example, **Apple Distribution International** resolves to the Irish company. Its GLEIF ultimate parent, Apple Inc., supplies the SEC profile for AAPL. The record labels that relationship so an analyst can distinguish the parent's filings from the supplier's own disclosures.
+## Quick Try — 1 entity lookup
 
-## Call from an MCP client
-
-**Official MCP Registry ID** [`io.github.wuzhu2026/global-kyb-entity-resolver-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.wuzhu2026/global-kyb-entity-resolver-mcp)
-
-1. Add this **Streamable HTTP** endpoint to your MCP client: `https://mcp.apify.com/?actors=wuzhu/global-kyb-entity-resolver-mcp`
-2. Authenticate with Apify via OAuth or a Bearer token in the `Authorization` header. Never put tokens in the URL.
-3. Call `tools/list` to find `wuzhu--global-kyb-entity-resolver-mcp`, then run it with a company name or batch as shown below.
-
-**Pay-Per-Event (PPE)** · One event per row with a match. Rows without matches are free. See [Apify Store](https://apify.com/wuzhu/global-kyb-entity-resolver-mcp) for pricing.
-
-Review entity and sanctions candidates against the original sources before acting. Even a low-confidence match can trigger a charge.
-
-Example prompt — “Screen Apple Distribution International in Ireland. Show its ultimate parent, two SEC filings and any SDN candidates. Report any source errors.”
+1. Open the [Apify Store listing](https://apify.com/wuzhu/global-kyb-entity-resolver-mcp), click **Try** or **Start** and sign in to Apify. No MCP setup is needed.
+2. In **Input → JSON**, replace the entire input with this query. Remove the prefilled `queries` list because it takes precedence over `query`.
 
 ```json
 {
@@ -28,14 +17,37 @@ Example prompt — “Screen Apple Distribution International in Ireland. Show i
 }
 ```
 
-For a batch, use the same tool with a list.
+**Pay per event.** One matched row costs $0.015 at the base rate ($15/1,000). Eligible Apify subscribers may see Store rates starting at $10.50/1,000. The live Store price for your account applies. No matches means no event charge.
+
+Click **Start** and open **Output → Entity records** or the default dataset. Look for one row. Check `legalName` and `secProfile.matchedVia` to see whose filings you received. If data is missing, inspect `sourceErrors`.
+
+### Real candidate match — Apple Distribution International
+
+The Irish supplier is the candidate. The AAPL filings belong to its US parent. Live results may change.
 
 ```json
 {
-  "queries": ["Siemens AG", "BANCO NACIONAL DE CUBA", "54930027SQL2KPSDBM58", "CIK320193"],
-  "ofacMinScore": 0.9
+  "query": "Apple Distribution International",
+  "lei": "54930027SQL2KPSDBM58",
+  "legalName": "APPLE DISTRIBUTION INTERNATIONAL LIMITED",
+  "countryCode": "IE",
+  "matchConfidence": 0.95,
+  "ultimateParent": { "lei": "HWUPKR0MPOU8FGXBT394", "legalName": "Apple Inc.", "countryCode": "US" },
+  "secProfile": { "matchedVia": "ultimate_parent", "cik": "0000320193", "tickers": ["AAPL"] },
+  "riskFlags": ["SEC_MATCHED_VIA_PARENT"],
+  "sourceErrors": {}
 }
 ```
+
+Review entity and sanctions candidates against the original sources before acting. Even a low-confidence match can trigger a charge.
+
+## MCP quick start
+
+**Official MCP Registry ID** [`io.github.wuzhu2026/global-kyb-entity-resolver-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.wuzhu2026/global-kyb-entity-resolver-mcp)
+
+The Apify **Streamable HTTP** endpoint requires `Authorization: Bearer <token>`. Anonymous calls are not supported. OAuth clients supply the token after sign-in. Never put tokens in the URL.
+
+After setup, call `tools/list` to find `wuzhu--global-kyb-entity-resolver-mcp`, then run it with the Quick Try JSON above.
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf / Claude Code)
 
@@ -43,13 +55,32 @@ Choose one client. For token-based setup, replace `<YOUR_APIFY_TOKEN>` with your
 
 ### Claude Desktop
 
-In **Settings → Connectors**, add a custom connector named `global-kyb-entity-resolver`. Paste this URL and sign in with Apify via OAuth.
+For token access, install Node.js with `npx`. Open **Settings → Developer → Edit Config**, add this to `claude_desktop_config.json` and fully restart Claude Desktop. The local `mcp-remote` bridge connects to Apify over Streamable HTTP.
+
+```json
+{
+  "mcpServers": {
+    "global-kyb-entity-resolver": {
+      "command": "npx",
+      "args": [
+        "-y", "mcp-remote",
+        "https://mcp.apify.com/?actors=wuzhu/global-kyb-entity-resolver-mcp",
+        "--transport", "http-only",
+        "--header", "Authorization:${AUTH_HEADER}"
+      ],
+      "env": { "AUTH_HEADER": "Bearer <YOUR_APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+Alternatively, for OAuth, in **Settings → Connectors**, add a custom connector named `global-kyb-entity-resolver`. Paste this URL and sign in with Apify via OAuth.
 
 ```text
 https://mcp.apify.com/?actors=wuzhu/global-kyb-entity-resolver-mcp
 ```
 
-### Cursor
+### Cursor (native remote HTTP)
 
 Save in `~/.cursor/mcp.json` and enable the server in Cursor.
 
@@ -89,6 +120,17 @@ claude mcp add --transport http global-kyb-entity-resolver "https://mcp.apify.co
 
 ## Input
 
+Example prompt — “Screen Apple Distribution International in Ireland. Show its ultimate parent, two SEC filings and any SDN candidates. Report any source errors.”
+
+For a batch, use the same tool with a list.
+
+```json
+{
+  "queries": ["Siemens AG", "BANCO NACIONAL DE CUBA", "54930027SQL2KPSDBM58", "CIK320193"],
+  "ofacMinScore": 0.9
+}
+```
+
 | Field | Type and default | Meaning |
 | --- | --- | --- |
 | `queries` | 1–100 nonempty strings | Company names, LEIs, CIKs or ticker symbols. Takes precedence over `query`. |
@@ -101,22 +143,6 @@ claude mcp add --transport http global-kyb-entity-resolver "https://mcp.apify.co
 | `maxFilings` | integer, 5 | Return 1–20 recent filings when available. |
 
 ## Read the output
-
-Open **Entity records** or fetch the default dataset items. This abbreviated example shows how attribution works.
-
-```json
-{
-  "query": "Apple Distribution International",
-  "lei": "54930027SQL2KPSDBM58",
-  "legalName": "APPLE DISTRIBUTION INTERNATIONAL LIMITED",
-  "countryCode": "IE",
-  "matchConfidence": 0.95,
-  "ultimateParent": { "lei": "HWUPKR0MPOU8FGXBT394", "legalName": "Apple Inc.", "countryCode": "US" },
-  "secProfile": { "matchedVia": "ultimate_parent", "cik": "0000320193", "tickers": ["AAPL"] },
-  "riskFlags": ["SEC_MATCHED_VIA_PARENT"],
-  "sourceErrors": {}
-}
-```
 
 | Fields | Interpretation |
 | --- | --- |
@@ -133,7 +159,7 @@ Review `INACTIVE_ENTITY`, `LAPSED_LEI_RENEWAL`, `NO_GLEIF_RECORD_FOUND` and `LOW
 
 ## Pay per event pricing
 
-**No match, no charge.** Live pricing on [Apify Store](https://apify.com/wuzhu/global-kyb-entity-resolver-mcp): **$0.015 per `entity-verified`** event. The Actor attempts one charge after storing a row with a GLEIF result, SEC profile or SDN candidate, even when multiple sources match. Rows with no matches incur no event charge. A low-confidence candidate can count. The event name is a billing identifier only. Billing failures are logged and do not discard saved records. Local CLI runs incur no Apify event charges.
+**No match, no charge.** Base rate on [Apify Store](https://apify.com/wuzhu/global-kyb-entity-resolver-mcp): **$0.015 per `entity-verified`** event. The Actor attempts one charge after storing a row with a GLEIF result, SEC profile or SDN candidate, even when multiple sources match. Rows with no matches incur no event charge. A low-confidence candidate can count. The event name is a billing identifier only. Billing failures are logged and do not discard saved records. Local CLI runs incur no Apify event charges.
 
 ## Local development
 
