@@ -37,6 +37,56 @@ For a batch, use the same tool with a list.
 }
 ```
 
+## Quick Setup (Claude Desktop / Cursor / Windsurf / Claude Code)
+
+Choose one client. For token-based setup, replace `<YOUR_APIFY_TOKEN>` with your [Apify API token](https://console.apify.com/settings/integrations) locally. Keep credentials out of version control. If you already have `mcpServers`, merge only the new entry.
+
+### Claude Desktop
+
+In **Settings → Connectors**, add a custom connector named `global-kyb-entity-resolver`. Paste this URL and sign in with Apify via OAuth.
+
+```text
+https://mcp.apify.com/?actors=wuzhu/global-kyb-entity-resolver-mcp
+```
+
+### Cursor
+
+Save in `~/.cursor/mcp.json` and enable the server in Cursor.
+
+```json
+{
+  "mcpServers": {
+    "global-kyb-entity-resolver": {
+      "url": "https://mcp.apify.com/?actors=wuzhu/global-kyb-entity-resolver-mcp",
+      "headers": { "Authorization": "Bearer <YOUR_APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+### Windsurf
+
+Save in `~/.codeium/windsurf/mcp_config.json` and refresh Cascade’s MCP servers.
+
+```json
+{
+  "mcpServers": {
+    "global-kyb-entity-resolver": {
+      "serverUrl": "https://mcp.apify.com/?actors=wuzhu/global-kyb-entity-resolver-mcp",
+      "headers": { "Authorization": "Bearer <YOUR_APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+### Claude Code
+
+Run from your project directory, then check the connection with `/mcp` in Claude Code.
+
+```sh
+claude mcp add --transport http global-kyb-entity-resolver "https://mcp.apify.com/?actors=wuzhu/global-kyb-entity-resolver-mcp" --header "Authorization: Bearer <YOUR_APIFY_TOKEN>"
+```
+
 ## Input
 
 | Field | Type and default | Meaning |
