@@ -4,20 +4,18 @@
 
 Resolve a supplier, identify its reported corporate parents, find public US filings and surface possible sanctions matches in one Apify Actor run. Each input gets one JSON record, including unsuccessful searches. No browser or registry API keys are required.
 
+[LEI to SEC CIK sample](https://wuzhu2026.github.io/notes/lei-to-sec-cik-lookup.html) — View the table for free. The resolver uses public data from GLEIF, the SEC and OFAC. Hosted lookups are billed per matched entity.
+
 ## Quick Try — 1 entity lookup
 
 1. Open the [Apify Store listing](https://apify.com/wuzhu/global-kyb-entity-resolver-mcp), click **Try** or **Start** and sign in to Apify. No MCP setup is needed.
 2. In **Input → JSON**, replace the entire input with this query. Remove the prefilled `queries` list because it takes precedence over `query`.
 
 ```json
-{
-  "query": "Apple Distribution International",
-  "countryCode": "IE",
-  "maxFilings": 2
-}
+{"query":"Apple Distribution International","countryCode":"IE","maxFilings":2}
 ```
 
-**Pay per event.** One matched row costs $0.015 at the base rate ($15/1,000). Eligible Apify subscribers may see Store rates starting at $10.50/1,000. The live Store price for your account applies. No matches means no event charge.
+**Base price** (pay per event) — $0.015/entity ($15/1,000 matched entities). Eligible Apify subscribers may see Store rates starting at $10.50/1,000. The live Store price for your account applies. No matches means no event charge.
 
 Click **Start** and open **Output → Entity records** or the default dataset. Look for one row. Check `legalName` and `secProfile.matchedVia` to see whose filings you received. If data is missing, inspect `sourceErrors`.
 
