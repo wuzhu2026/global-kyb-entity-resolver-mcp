@@ -1,6 +1,8 @@
-# Global KYB Entity Resolver MCP
+# Global KYB Entity Resolver MCP — by Wuzhu
 
 [![Apify Store](https://img.shields.io/badge/Apify%20Store-wuzhu%2Fglobal--kyb--entity--resolver--mcp-00B2FF?logo=apify&logoColor=white)](https://apify.com/wuzhu/global-kyb-entity-resolver-mcp)
+
+Part of the [Wuzhu MCP Hub](https://wuzhu2026.github.io/mcp.html) (`io.github.wuzhu2026/global-kyb-entity-resolver-mcp`).
 
 Resolve a supplier, identify its reported corporate parents, find public US filings and surface possible sanctions matches in one Apify Actor run. Each input gets one JSON record, including unsuccessful searches. No browser or registry API keys are required.
 
